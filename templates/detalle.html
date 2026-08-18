@@ -1,0 +1,16 @@
+{% if session.get('usuario_id') %}
+<hr>
+<div class="d-flex gap-2">
+    <a href="{{ url_for('editar_producto', producto_id=producto.id) }}"
+       class="btn btn-outline-primary">
+        ✏️ Editar
+    </a>
+    <form action="{{ url_for('eliminar_producto', producto_id=producto.id) }}"
+          method="POST"
+          onsubmit="return confirm('¿Seguro que quieres desactivar este producto?');">
+        <button type="submit" class="btn btn-outline-danger">
+            🗑️ Desactivar
+        </button>
+    </form>
+</div>
+{% endif %}
